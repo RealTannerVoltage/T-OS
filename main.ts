@@ -1,4 +1,11 @@
-function oobe () {
+let usernames: string[] = []
+let menuUsers: miniMenu.MenuItem[] = []
+let userID: number;
+let currentUsername = usernames[userID]
+let userMenu: miniMenu.MenuSprite;
+let bootMenu: miniMenu.MenuSprite;
+let recoveryMenu: miniMenu.MenuSprite;
+function oobe() {
     music.play(music.createSong(assets.song`oobe`), music.PlaybackMode.LoopingInBackground)
     game.splash("Welcome to T-OS!")
     usernames[0] = game.askForString("What's your name?")
@@ -8,13 +15,8 @@ function oobe () {
     userSelect()
 }
 function panic(message: string) {
-    textSprite = textsprite.create(message, 0, 1)
-    textSprite.setMaxFontHeight(8)
-    textSprite.setOutline(1, 2)
-    textSprite.setPosition(80, 60)
-    textSprite.setFlag(SpriteFlag.RelativeToCamera, true)
-    
-game.reset()
+    game.showLongText("T-OS has encountered a fatal error and must restart. Please report this to the developer.\n\nError: " + message, DialogLayout.Full)
+    game.reset()
 }
 function recoveryMode () {
     recoveryMenu = miniMenu.createMenu(
@@ -57,12 +59,6 @@ function startOS () {
         oobe()
     }
 }
-let usernames: string[] = []
-let menuUsers: miniMenu.MenuItem[] = []
-let userID: number;
-let currentUsername = usernames[userID]
-let userMenu: miniMenu.MenuSprite;
-let bootMenu: miniMenu.MenuSprite;
 bootMenu = miniMenu.createMenu(
     miniMenu.createMenuItem("Start T-OS", assets.image`startIcon`), // Start T-OS
     miniMenu.createMenuItem("Recovery Mode", assets.image`recoveryIcon`) // Recovery Mode
