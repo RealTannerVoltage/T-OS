@@ -7,6 +7,42 @@ function oobe () {
     menuUsers.push(miniMenu.createMenuItem(usernames[0], assets.image`userIcon`))
     userSelect()
 }
+function panic(message: string) {
+    textSprite = textsprite.create(message, 0, 1)
+    textSprite.setMaxFontHeight(8)
+    textSprite.setOutline(1, 2)
+    textSprite.setPosition(80, 60)
+    textSprite.setFlag(SpriteFlag.RelativeToCamera, true)
+    
+game.reset()
+}
+function recoveryMode () {
+    recoveryMenu = miniMenu.createMenu(
+        miniMenu.createMenuItem("Reset T-OS", assets.image`resetIcon`), // Reset T-OS
+        miniMenu.createMenuItem("Delete User Data", assets.image`deleteIcon`) // Delete User Data
+    ) as miniMenu.MenuSprite
+    recoveryMenu.setTitle("Recovery Mode")
+    miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.All, miniMenu.StyleProperty.Background, 15)
+    miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.All, miniMenu.StyleProperty.Foreground, 1)
+    miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.Selected, miniMenu.StyleProperty.Foreground, 2)
+    miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.Selected, miniMenu.StyleProperty.Padding, 4)
+    miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.Title, miniMenu.StyleProperty.Padding, 4)
+    recoveryMenu.setDimensions(screen.width, screen.height)
+    recoveryMenu.top = 0
+    recoveryMenu.left = 0
+    recoveryMenu.onButtonPressed(miniMenu.Button.A, function (item, selectedIndex) {
+        recoveryMenu.close()
+        if (item == "Reset T-OS") {
+            blockSettings.remove("usernames")
+            game.reset()
+        } else if (item == "Delete User Data") {
+            blockSettings.remove("usernames")
+            game.reset()
+        } else {
+            panic("How did you get here? This is a bug in T-OS. Please report this to the developer.")
+        }
+    })
+}
 function userSelect () {
     userMenu = miniMenu.createMenuFromArray(menuUsers) as miniMenu.MenuSprite
 }
@@ -45,6 +81,6 @@ bootMenu.onButtonPressed(miniMenu.Button.A, function (item, selectedIndex) {
     if (item == "Start T-OS") {
         startOS()
     } else if (item == "Recovery Mode") {
-        game.splash("Recovery Mode is not yet implemented.")
+        recoveryMode()
     }
 })
