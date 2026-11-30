@@ -13,8 +13,8 @@ function oobe() {
     userSelect()
 }
 function panic(message: string) {
+    spriteutils.setConsoleOverlay(true)
     console.log(`An error has occurred. Please report it to the developer.\n\n${message}`)
-    game.splash("An error has occurred.","Check the console, and send a bug report to the developer.")
     game.reset()
 }
 function recoveryMode () {
