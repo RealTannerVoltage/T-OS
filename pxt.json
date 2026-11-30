@@ -8,7 +8,6 @@
         "control": "github:sargedev/control#master"
     },
     "files": [
-        "main.blocks",
         "main.ts",
         "README.md",
         "assets.json",
