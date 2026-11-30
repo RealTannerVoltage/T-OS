@@ -6,16 +6,15 @@ let userMenu: miniMenu.MenuSprite;
 let bootMenu: miniMenu.MenuSprite;
 let recoveryMenu: miniMenu.MenuSprite;
 function oobe() {
-    music.play(music.createSong(assets.song`oobe`), music.PlaybackMode.LoopingInBackground)
     game.splash("Welcome to T-OS!")
     usernames[0] = game.askForString("What's your name?")
-    music.stopAllSounds()
     blockSettings.writeStringArray("usernames", usernames)
     menuUsers.push(miniMenu.createMenuItem(usernames[0], assets.image`userIcon`))
     userSelect()
 }
 function panic(message: string) {
-    game.showLongText("T-OS has encountered a fatal error and must restart. Please report this to the developer.\n\nError: " + message, DialogLayout.Full)
+    console.log(`An error has occurred. Please report it to the developer.\n\n${message}`)
+    game.splash("An error has occurred.","Check the console, and send a bug report to the developer.")
     game.reset()
 }
 function recoveryMode () {
@@ -44,7 +43,7 @@ function recoveryMode () {
         } else if (item == "Reboot") {
             game.reset()
         } else {
-            panic("How did you get here? This is a bug in T-OS. Please report this to the developer.")
+            panic("How did you get here? I likely forgot to code that part. Please report this.")
         }
     })
 }
