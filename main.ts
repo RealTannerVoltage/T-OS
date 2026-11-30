@@ -20,8 +20,8 @@ function panic(message: string) {
 }
 function recoveryMode () {
     recoveryMenu = miniMenu.createMenu(
-        miniMenu.createMenuItem("Reset T-OS", assets.image`resetIcon`), // Reset T-OS
-        miniMenu.createMenuItem("Delete User Data", assets.image`deleteIcon`) // Delete User Data
+        miniMenu.createMenuItem("Reset T-OS"), // Reset T-OS
+        miniMenu.createMenuItem("Reboot") // Delete User Data
     ) as miniMenu.MenuSprite
     recoveryMenu.setTitle("Recovery Mode")
     miniMenu.setStyleProperty(recoveryMenu, miniMenu.StyleKind.All, miniMenu.StyleProperty.Background, 15)
@@ -35,10 +35,13 @@ function recoveryMode () {
     recoveryMenu.onButtonPressed(miniMenu.Button.A, function (item, selectedIndex) {
         recoveryMenu.close()
         if (item == "Reset T-OS") {
-            blockSettings.remove("usernames")
-            game.reset()
-        } else if (item == "Delete User Data") {
-            blockSettings.remove("usernames")
+            if (game.ask("Are you sure you want to delete your data?")){
+                if (game.ask("Are you really sure?","There is ABSOLUTELY NO UNDO")){
+                    blockSettings.clear()
+                    game.reset()
+                }
+            }
+        } else if (item == "Reboot") {
             game.reset()
         } else {
             panic("How did you get here? This is a bug in T-OS. Please report this to the developer.")
