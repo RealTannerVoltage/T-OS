@@ -9,7 +9,7 @@ function oobe() {
     game.splash("Welcome to T-OS!")
     usernames[0] = game.askForString("What's your name?")
     blockSettings.writeStringArray("usernames", usernames)
-    menuUsers.push(miniMenu.createMenuItem(usernames[0], assets.image`userIcon`))
+    menuUsers.push(miniMenu.createMenuItem(usernames[0],assets.image`userIcon`))
     userSelect()
 }
 function panic(message: string) {
