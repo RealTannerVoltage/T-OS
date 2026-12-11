@@ -14,7 +14,8 @@ function oobe() {
 }
 function panic(message: string) {
     spriteutils.setConsoleOverlay(true)
-    console.log(`An error has occurred. Please report it to the developer.\n\n${message}`)
+    console.log(`An error has occurred. Please report it to the developer.\n\n----\n${message}\n----\n\nPress any button to restart, as the error could not be recovered without one.`)
+    controller.pauseUntilAnyButtonIsPressed()
     game.reset()
 }
 function recoveryMode () {
