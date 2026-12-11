@@ -36,7 +36,7 @@ function panic(message: string) {
     game.reset()
 }
 /**Brings the system into recovery mode. */
-function recoveryMode () {
+function recoveryMode() {
     recoveryMenu = miniMenu.createMenu(
         miniMenu.createMenuItem("Reset T-OS"), // Reset T-OS
         miniMenu.createMenuItem("Reboot") // Delete User Data
@@ -82,11 +82,11 @@ function handleUserSelection(selection: any, selectedIndex: number) {
 */
 function refreshUserList(){
 }
-function userSelect () {
+function userSelect() {
     userMenu = miniMenu.createMenuFromArray(menuUsers) as miniMenu.MenuSprite
     userMenu.onButtonPressed(miniMenu.Button.A, handleUserSelection)
 }
-function startOS () {
+function startOS() {
     music.play(music.stringPlayable("C D E F G A B C5 ", 6000), music.PlaybackMode.UntilDone)
     scene.setBackgroundImage(assets.image`wallpaper1`)
     if (blockSettings.exists("usernames")) {
